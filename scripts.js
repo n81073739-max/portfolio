@@ -1,131 +1,209 @@
 /**
- * Portfolio Scripts - Modern Developer Portfolio
+ * PixelNiki Portfolio Scripts - Modern Developer Portfolio
  */
 (function() {
     'use strict';
 
-    const config = { sections: ['home', 'about', 'skills', 'projects', 'contact'] };
+    const config = { sections: ['home', 'about', 'skills', 'projects', 'pricing', 'testimonials', 'faq', 'contact'] };
 
+    // Mobile menu handler
     class MobileMenu {
         constructor() {
-            this.btn = document.querySelector('.mobile-menu-btn');
+            this.menuBtn = document.querySelector('.mobile-menu-btn');
             this.navLinks = document.querySelector('.nav-links');
-            if (!this.btn || !this.navLinks) return;
-            this.btn.addEventListener('click', () => this.toggleMenu());
+            if (!this.menuBtn || !this.navLinks) return;
+            
+            this.isOpen = false;
+            this.activeSection = '';
+            
+            this.menuBtn.addEventListener('click', () => this.toggleMenu());
+            
+            // Close menu on section link click for mobile
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768 && this.isOpen) {
+                        this.close();
+                    }
+                    // Track active section
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => {
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        e.target.classList.add('active');
+                    }, 10);
+                });
+            });
         }
+        
         toggleMenu() {
             this.isOpen = !this.isOpen;
-            const isOpen = this.isOpen ? 'show' : '';
-            this.btn.classList.toggle(isOpen);
-            if (isOpen) document.body.style.overflow = 'hidden'; else document.body.style.overflow = '';
+            if (this.isOpen) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+            this.navLinks.style.display = this.isOpen ? 'flex' : 'none';
+        }
+        
+        close() {
+            this.isOpen = false;
+            this.navLinks.style.display = 'none';
         }
     }
 
-    class ProjectModal {
-        constructor() {
-            this.modal = document.getElementById('projectModal');
-            this.closeBtn = this.modal.querySelector('.modal-close');
-            if (!this.modal || !this.closeBtn) return;
-            this.closeBtn.addEventListener('click', () => this.close());
-            window.addEventListener('click', (e) => e.target === this.modal && this.close());
-            document.addEventListener('keydown', (e) => e.key === 'Escape' && this.close());
-        }
-        open(projectTitle, description) {
-            this.modal.classList.add('active');
-            const modalContent = this.modal.querySelector('.modal-content');
-            modalContent.innerHTML = `
-                <div class="modal-header"><h3>${projectTitle}</h3></div>
-                <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">${description}</p>
-                <button class="btn btn-primary" onclick="alert('В реальном проекте здесь будет демонстрация проекта!')">Подробнее →</button>
-            `;
-        }
+    // Scroll to top button
+    const scrollBtn = document.createElement('button');
+    scrollBtn.className = 'scroll-to-top';
+    scrollBtn.innerHTML = '↑';
+    document.body.appendChild(scrollBtn);
+
+    window.initScrollToTop = function() {
+        scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        window.onscroll = () => { 
+            if (window.scrollY > 300) scrollBtn.classList.add('show'); 
+            else scrollBtn.classList.remove('show'); 
+        };
+    };
+
+    // Initialize animation on scroll observer
+    function initScrollAnimations() {
+        const observerOptions = { threshold: 0.1, rootMargin: '-200px' };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
     }
 
-const timelineData = [
-    {step: 1, title: 'Идея', description: 'Анализ требований и выявление потребности в продукте'},
-    {step: 2, title: 'Планирование', description: 'Создание прототипов, MVP и планирования дорожной карты'},
-    {step: 3, title: 'Разработка', description: 'Написание кода, интеграция сервисов и настройка архитектуры'},
-    {step: 4, title: 'Тестирование', description: 'QA, отладка, оптимизация производительности и безопасности'},
-    {step: 5, title: 'Результат', description: 'Запуск проекта, мониторинг и поддержка пользователей'}
-];
+    // Contact form handler
+    const form = document.getElementById("contactForm");
+    const successNotification = document.getElementById("successNotification");
 
-function initTimeline() {
-    const timelineContainer = document.getElementById('timeline');
-    if (!timelineContainer) return;
-    timelineContainer.innerHTML = timelineData.map((item, index) => `
-        <div class="timeline-step animate-on-scroll step-${index}" style="animation-delay: ${index * 0.1}s">
-            <div class="timeline-marker"></div>
-            <div class="timeline-content"><span class="step-number">${item.step}</span><h3>${item.title}</h3><p>${item.description}</p></div>
-        </div>
-    `).join('');
-}
-
-const scrollBtn = document.createElement('button');
-scrollBtn.className = 'scroll-to-top';
-scrollBtn.innerHTML = '↑';
-document.body.appendChild(scrollBtn);
-
-window.initScrollToTop = function() {
-    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.onscroll = () => { if (window.scrollY > 300) scrollBtn.classList.add('show'); else scrollBtn.classList.remove('show'); };
-};
-
-function initialize() {
-    new MobileMenu();
-    document.querySelectorAll('.project-link').forEach(link => link.addEventListener('click', (e) => e.detail && new ProjectModal().open(e.detail.title, e.detail.description || '')));
-    initTimeline();
-    console.log('%c🚀 Portfolio scripts loaded!', 'background: #8b5cf6; color: white;');
-
-// ===== ОБРАБОТКА ФОРМЫ КОНТАКТОВ =====
-const form = document.getElementById("contactForm");
-const successNotification = document.getElementById("successNotification");
-
-if (form && successNotification) {
-    form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        
-        // Собираем данные формы
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-        
-        // Проверка обязательных полей
-        if (!data.name.trim() || !data.email.trim() || 
-            !data.subject.value || !data.message.trim()) {
+    if (form && successNotification) {
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
             
+            // Get form data
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Validation
+            if (!data.name.trim() || !data.email.trim() || 
+                !data.subject.value || !data.message.trim()) {
+                
+                successNotification.innerHTML = `
+                    <div class="alert alert-error animate-on-scroll">
+                        <h4>⚠️ Поля обязательны</h4>
+                        <p>Пожалуйста, заполните все поля: имя, email, тему и сообщение</p>
+                    </div>`;
+                return;
+            }
+            
+            // Success message
             successNotification.innerHTML = `
-                <div class="alert alert-error animate-on-scroll">
-                    <h4>⚠️ Поля обязательны</h4>
-                    <p>Пожалуйста, заполните все поля: имя, email, тему и сообщение</p>
+                <div class="alert alert-warning animate-on-scroll">
+                    <h4>✅ Сообщение отправлено!</h4>
+                    <p><strong>Спасибо за ваш интерес.</strong></p>
+                    <p>V: ${data.subject.value}</p>
+                    <p style="color: var(--text-muted); margin-top: 12px;">В реальном проекте данные будут отправлены на сервер или через email сервис</p>
                 </div>`;
-            return;
+                
+            // Close modals and reset form
+            setTimeout(() => {
+                closeModalsOnSubmit();
+                form.reset();
+            }, 300);
+        });
+    }
+
+    // Project modal for preview
+    function initProjectModal() {
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        projectCards.forEach(card => {
+            const titleEl = card.querySelector('.project-title');
+            const descEl = card.querySelector('.project-description');
+            
+            if (titleEl && descEl) {
+                const title = titleEl.textContent;
+                const description = descEl.textContent;
+                
+                // Add click handler to project image
+                const imageEl = card.querySelector('.project-image');
+                imageEl.addEventListener('click', () => {
+                    openProjectModal(title, description);
+                });
+            }
+        });
+    }
+
+    function openProjectModal(title, description) {
+        const modal = document.getElementById('projectModal');
+        if (!modal) return;
+        
+        const modalContent = modal.querySelector('.modal-content');
+        modalContent.innerHTML = `
+            <div class="modal-header">
+                <button class="btn-close" onclick="closeProjectModal(event)" style="background: none; border: none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer;">×</button>
+                <h3>${title}</h3>
+            </div>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px;">${description}</p>
+            <button class="btn btn-primary" onclick="alert('В реальном проекте здесь будет демонстрация проекта!')">Подробнее →</button>
+        `;
+        
+        modal.classList.add('active');
+    }
+
+    function closeProjectModal(e) {
+        if (e.target.closest('.modal-close') || e.target === e.currentTarget.querySelector('.modal-content')) {
+            e.target.closest('.modal').classList.remove('active');
         }
+    }
+
+    // Close modals on submit and escape key
+    const closeModalsOnSubmit = () => {
+        document.querySelectorAll('.modal').forEach(modal => modal.classList.remove('active'));
+    };
+
+    // FAQ accordion
+    function initFAQ() {
+        const faqItems = document.querySelectorAll('.faq-item');
         
-        // Для демонстрации - показываем предупреждение о отсутствии backend
-        successNotification.innerHTML = `
-            <div class="alert alert-warning animate-on-scroll">
-                <h4>🚧 Демонстрационная форма</h4>
-                <p><strong>Backend-сервер пока отсутствует.</strong></p>
-                <p>Данные были бы отправлены на: ${data.email}@n81073739@gmail.com</p>
-                <small style="color: #666;">В реальном проекте форма будет отправлять данные на ваш сервер или через email API</small>
-            </div>`;
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Close other open items
+                faqItems.forEach(i => {
+                    if (i !== item) i.classList.remove('active');
+                });
+                
+                item.classList.toggle('active');
+            });
+        });
+    }
+
+    function initialize() {
+        // Initialize all components
+        new MobileMenu();
+        initScrollAnimations();
+        initProjectModal();
+        initFAQ();
         
-        // Очищаем форму
-        form.reset();
-    });
-}
+        // Scroll to top on load
+        initScrollToTop();
+        
+        console.log('%c🚀 PixelNiki Portfolio loaded!', 'background: #8b5cf6; color: white; padding: 10px 20px; font-size: 14px; border-radius: 5px;');
+    }
 
-// Открываем почтовый клиент по клику на Email
-if (document.querySelector(".contact-link[href=\"mailto:n81073739@gmail.com\"]")) {
-    document.querySelector(".contact-link[href=\"mailto:n81073739@gmail.com\"]").addEventListener("click", () => {
-        window.open("mailto:n81073739@gmail.com");
-    });
-}
-
-// Закрытие модальных окон после отправки формы
-const closeModalsOnSubmit = () => {
-    document.querySelectorAll('.modal').forEach(modal => modal.classList.remove('active'));
-};
-
-form?.addEventListener("submit", () => setTimeout(closeModalsOnSubmit, 500));
-}
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialize);
+    } else {
+        initialize();
+    }
 })();
