@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Developer Portfolio 2026</title>
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; scroll-behavior: smooth; }
+
+        
+
+        /* Hero Section */
+
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+        .hero-section::before { content: ''; position: absolute; width: 600px; height: 600px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; top: -200px; right: -200px; }
+
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 2rem; }
+
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; color: white; }
+
+        .hero-content p { font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); }
+
+        
+
+        /* Navigation */
+
+        nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(0, 0, 0, 0.8); z-index: 100; padding: 1rem 0; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+
+        .nav-links a { text-decoration: none; color: white; font-weight: 500; transition: opacity 0.3s; }
+
+        .nav-links a:hover { opacity: 0.8; }
+
+        
+
+        /* Section Styles */
+
+        section { padding: 4rem 0; }
+
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+
+        .section-subtitle { text-align: center; color: #666; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        
+
+        /* About Section */
+
+        .about-section .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .about-content { display: grid; gap: 2rem; margin-top: 2rem; }
+
+        .about-card { background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+        
+
+        /* Skills Section */
+
+        .skills-section .container { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .tech-stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+
+        .tech-badge { background: #f3f4f6; padding: 0.875rem; border-radius: 0.5rem; font-weight: 500; transition: transform 0.2s, background 0.2s; text-align: center; }
+
+        .tech-badge:hover { transform: translateY(-3px); background: #e5e7eb; cursor: pointer; }
+
+        
+
+        /* Projects Section */
+
+        .projects-section { padding: 4rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+
+        .project-card { display: grid; gap: 1rem; margin-bottom: 2rem; background: white; border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+        .project-image { width: 100%; height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; }
+
+        .project-info { padding: 1.5rem; }
+
+        .project-actions { margin-top: 1rem; }
+
+        
+
+        /* Contact Section */
+
+        .contact-section { padding: 4rem 1.5rem; background: #f9fafb; max-width: 700px; margin: 0 auto; }
+
+        .contact-form { background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+
+        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+        @media (max-width: 640px) {
+
+            .alert { padding: 1rem; font-size: 0.9rem; }
+
+        }
+
+        .form-group { display: flex; flex-direction: column; text-align: left; }
+
+        .form-group label { margin-bottom: 0.5rem; font-weight: 500; }
+
+        .form-group input, .form-group select, .form-group textarea { padding: 0.875rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 1rem; transition: border-color 0.2s; }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #667eea; }
+
+        
+
+        /* Footer */
+
+        footer { background: #1a1a2e; color: white; padding: 2rem 0; text-align: center; }
+
+        .footer a { color: white; margin: 0 0.5rem; text-decoration: none; transition: opacity 0.3s; }
+
+        .footer a:hover { opacity: 0.8; }
+
+    
+
+        /* Alert Notifications */
+
+        .alert { padding: 1.5rem; border-radius: 0.5rem; margin-top: 1.5rem; animation: fadeInUp 0.4s ease forwards; opacity: 0; }
+
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(20px); } }
+
+        .alert-error { background: #fee2e2; border: 1px solid #fecaca; color: #991b1b; }
+
+        .alert-warning { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+
+        .alert-error h4, .alert-warning h4 { margin-bottom: 0.5rem; }
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <a href="#" class="logo">Dev<span>Portfolio</span></a>
+
+        <ul class="nav-links animate-on-scroll">
+
+            <li><a href="#home" class="nav-link">Главная</a></li>
+
+            <li><a href="#about" class="nav-link">Обо мне</a></li>
+
+            <li><a href="#skills" class="nav-link">Навыки</a></li>
+
+            <li><a href="#projects" class="nav-link">Проекты</a></li>
+
+            <li><a href="#contact" class="nav-link">Контакты</a></li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+
+
+<!-- Home Section -->
+
+<section id="home" class="hero-section">
+
+    <div class="container hero-content">
+
+        <h1 class="animate-on-scroll">Привет, я разработчик!</h1>
+
+        <p class="animate-on-scroll">Создаю современные веб-приложения с акцентом на UX/UI и производительность</p>
+
+        <a href="#about" class="btn btn-primary animate-on-scroll">Узнать больше</a>
+
+    </div>
+
+</section>
+
+
+
+<!-- About Section -->
+
+<section id="about" class="about-section">
+
+    <div class="container about-container">
+
+        <h2 class="section-title animate-on-scroll">Обо мне</h2>
+
+        <p class="section-subtitle animate-on-scroll">Разработчик с фокусом на создание удобных и производительных веб-решений</p>
+
+        
+
+        <div class="about-content animate-on-scroll">
+
+            <div class="about-card about-card-1">
+
+                <h3>📜 Мой опыт</h3>
+
+                <p><em>Создаю современные интерфейсы и веб-приложения с акцентом на UX/UI и производительность.</em></p>
+
+                <ul class="experience-list animate-on-scroll" style="list-style: none; padding-left: 0;">
+
+                    <li style="margin-bottom: 0.5rem;">Frontend & Backend Development</li>
+
+                    <li style="margin-bottom: 0.5rem;">Performance Optimization & UI/UX Design</li>
+
+                    <li style="margin-bottom: 0.5rem;">API Design & Microservices Architecture</li>
+
+                    <li style="margin-bottom: 0.5rem;">Team Collaboration & Code Reviews</li>
+
+                </ul>
+
+            </div>
+
+            
+
+            <div class="about-card about-card-2">
+
+                <h3>🎯 Интересы и цели в разработке</h3>
+
+                <ul class="interests-list animate-on-scroll" style="list-style: none; padding-left: 0;">
+
+                    <li style="margin-bottom: 0.5rem;">Web Development (Frontend/Backend)</li>
+
+                    <li style="margin-bottom: 0.5rem;">Mobile Application Development</li>
+
+                    <li style="margin-bottom: 0.5rem;">API Design и RESTful архитектуры</li>
+
+                    <li style="margin-bottom: 0.5rem;">Performance Optimization & Security</li>
+
+                </ul>
+
+            </div>
+
+            
+
+            <div class="about-card about-card-3">
+
+                <h3>📍 Контакты</h3>
+
+                <p><em>Открыт к новым проектам и сотрудничеству</em></p>
+
+                    <a href="mailto:nikita@example.com" class="contact-link">Email → nikita@example.com</a>
+
+                    <a href="https://t.me/nikitadev" class="contact-link" title="Telegram">Telegram → @nikitadev</a>
+
+                    <a href="https://github.com/nikitadev" class="social-icon-giant github-link">GitHub → @nikitadev</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Skills Section -->
+
+<section id="skills" class="skills-section">
+
+    <div class="container skills-container">
+
+        <h2 class="section-title animate-on-scroll">Навыки</h2>
+
+        <p class="section-subtitle animate-on-scroll">Мои технические компетенции и опыт работы с различными технологиями</p>
+
+        
+
+        <div class="skills-wrapper animate-on-scroll">
+
+            <div class="skill-category animate-on-scroll">
+
+                <h3 class="category-title" style="font-size: 1.25rem; margin-bottom: 1rem;">Frontend Development</h3>
+
+                <ul class="tech-stack">
+
+                    <li><span class="tech-badge" data-lang="HTML5">HTML5</span></li>
+
+                    <li><span class="tech-badge" data-lang="CSS3">CSS3</span></li>
+
+                    <li><span class="tech-badge" data-lang="JavaScriptES6">JavaScript ES6+</span></li>
+
+                    <li><span class="tech-badge" data-lang="ReactJS">React.js</span></li>
+
+                    <li><span class="tech-badge" data-lang="VueJS">Vue.js</span></li>
+
+                    <li><span class="tech-badge" data-lang="NextJS">Next.js</span></li>
+
+                    <li><span class="tech-badge" data-lang="TailwindCSS">Tailwind CSS</span></li>
+
+                </ul>
+
+            </div>
+
+            
+
+            <div class="skill-category animate-on-scroll">
+
+                <h3 class="category-title" style="font-size: 1.25rem; margin-bottom: 1rem;">Backend & APIs</h3>
+
+                <ul class="tech-stack">
+
+                    <li><span class="tech-badge" data-lang="NodeJS">Node.js</span></li>
+
+                    <li><span class="tech-badge" data-lang="Python">Python</span></li>
+
+                    <li><span class="tech-badge" data-lang="Django">Django</span></li>
+
+                    <li><span class="tech-badge" data-lang="Flask">Flask</span></li>
+
+                    <li><span class="tech-badge" data-lang="PostgreSQL">PostgreSQL</span></li>
+
+                    <li><span class="tech-badge" data-lang="Redis">Redis</span></li>
+
+                    <li><span class="tech-badge" data-lang="Docker">Docker</span></li>
+
+                </ul>
+
+            </div>
+
+            
+
+            <div class="skill-category animate-on-scroll">
+
+                <h3 class="category-title" style="font-size: 1.25rem; margin-bottom: 1rem;">DevOps & Tools</h3>
+
+                <ul class="tech-stack">
+
+                    <li><span class="tech-badge" data-lang="Git">Git</span></li>
+
+                    <li><span class="tech-badge" data-lang="GitHub">GitHub</span></li>
+
+                    <li><span class="tech-badge" data-lang="Docker">Docker</span></li>
+
+                    <li><span class="tech-badge" data-lang="Kubernetes">Kubernetes</span></li>
+
+                    <li><span class="tech-badge" data-lang="AWS">AWS</span></li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Projects Section -->
+
+<section id="projects" class="projects-section">
+
+    <div class="container projects-container">
+
+        <h2 class="section-title animate-on-scroll">Мои проекты</h2>
+
+        <p class="section-subtitle animate-on-scroll">Проекты, которые я создал и в процессе создания</p>
+
+        
+
+        <div class="projects-wrapper animate-on-scroll">
+
+            <div class="project-card project-card-1">
+
+                <div class="project-image" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);">
+
+                    <span>🚀 E-commerce</span>
+
+                </div>
+
+                <div class="project-info">
+
+                    <h3 style="margin-bottom: 0.5rem;">Интернет-магазин</h3>
+
+                    <p>Современный интернет-магазин с каталогом товаров, корзиной и оплатой</p>
+
+                    <div class="project-actions">
+
+                        <a href="#" class="btn btn-primary" style="margin-right: 0.5rem;" title="GitHub">GitHub →</a>
+
+                        <a href="#" class="btn btn-secondary" title="Demo">Демо →</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="project-card project-card-2">
+
+                <div class="project-image" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+
+                    <span>💳 Crypto Dashboard</span>
+
+                </div>
+
+                <div class="project-info">
+
+                    <h3 style="margin-bottom: 0.5rem;">Криптовалютный дашборд</h3>
+
+                    <p>Трекер криптовалют в реальном времени с графиками и уведомлениями</p>
+
+                    <div class="project-actions">
+
+                        <a href="#" class="btn btn-primary" style="margin-right: 0.5rem;" title="GitHub">GitHub →</a>
+
+                        <a href="#" class="btn btn-secondary" title="Demo">Демо →</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="project-card project-card-3">
+
+                <div class="project-image" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+
+                    <span>📱 Task Manager</span>
+
+                </div>
+
+                <div class="project-info">
+
+                    <h3 style="margin-bottom: 0.5rem;">Task Manager App</h3>
+
+                    <p>Приложение для управления задачами с командной работой и аналитикой</p>
+
+                    <div class="project-actions">
+
+                        <a href="#" class="btn btn-primary" style="margin-right: 0.5rem;" title="GitHub">GitHub →</a>
+
+                        <a href="#" class="btn btn-secondary" title="Demo">Демо →</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Process Section -->
+
+<section id="process" class="process-section">
+
+    <div class="container process-container">
+
+        <h2 class="section-title animate-on-scroll">Мой процесс разработки</h2>
+
+        <p class="section-subtitle animate-on-scroll">Пошаговый подход к созданию качественного цифрового продукта</p>
+
+        
+
+        <!-- Timeline Container -->
+
+        <div class="timeline" id="timeline">
+
+            <!-- JavaScript will populate this timeline -->
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Contact Section -->
+
+<section id="contact" class="contact-section">
+
+    <div class="container contact-container">
+
+        <h2 class="section-title animate-on-scroll">Свяжитесь со мной</h2>
+
+        <p class="section-subtitle animate-on-scroll">Готовы обсудить ваш проект? Напишите мне прямо сейчас!</p>
+
+        
+            <div class="contact-buttons animate-on-scroll" style="margin-top: 2rem;">
+                <a href="mailto:n81073739@gmail.com" class="btn btn-primary contact-btn">Написать на почту</a>
+                <span class="sell-dollar telegram-text">Telegram: Sell$</span>
+            </div>
+        <form             <div class="contact-buttons animate-on-scroll" style="margin-top: 2rem;">
+                <a href="mailto:n81073739@gmail.com" class="btn btn-primary contact-btn">Написать на почту</a>
+                <span class="sell-dollar telegram-text">Telegram: Sell$</span>
+            </div>
+id="contactForm" class="contact-form animate-on-scroll">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="name">Ваше имя</label>
+
+                    <input type="text" id="name" name="name" placeholder="Иван Петров" required autocomplete="name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email</label>
+
+                    <input type="email" id="email" name="email" placeholder="ivan@example.com" required autocomplete="email">
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="phone">Телефон</label>
+
+                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required autocomplete="tel">
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="subject">Тема</label>
+
+                <select id="subject" name="subject" required>
+
+                    <option value="" disabled selected>Выберите тему...</option>
+
+                    <option value="consultation">Консультация</option>
+
+                    <option value="project">Портфолио</option>
+
+                    <option value="job">Vacancy</option>
+
+                    <option value="other">Другое</option>
+
+                </select>
+
+            </div>
+
+            
+
+            <div class="form-group">
+
+                <label for="message">Сообщение</label>
+
+                <textarea id="message" name="message" rows="5" placeholder="Расскажите о вашем проекте или задайте вопрос..." required></textarea>
+
+            </div>
+
+            
+
+            <button type="submit" class="btn btn-primary btn-send animate-on-scroll">Отправить сообщение</button>
+
+        </form>
+
+
+
+        <!-- Success Notification -->
+
+        <div class="success-notification" id="successNotification"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Footer -->
+
+<footer class="footer">
+
+    <div class="container footer-container">
+
+        <p>&copy; 2026 Developer Portfolio. Все права защищены.</p>
+
+        <div class="social-links">
+
+            <a href="https://github.com/nikitadev" class="social-link github-link">GitHub</a>
+
+            <a href="https://t.me/nikitadev" class="social-link telegram-link">Telegram</a>
+
+            <a href="#" class="social-link linkedin-link">LinkedIn</a>
+
+            <a href="#" class="social-link instagram-link">Instagram</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script src="scripts.js" defer></script>
+
+</body>
+
+</html>
